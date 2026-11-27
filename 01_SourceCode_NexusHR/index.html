@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NexusHR — Tổng quan Nhân sự &amp; Tiền lương</title>
+  <link rel="stylesheet" href="./css/design-system.css" />
+  <link rel="stylesheet" href="./css/dashboard.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js" defer></script>
+</head>
+<body>
+  <div id="app-shell">
+    <aside id="sidebar-slot"></aside>
+    <div class="app-main">
+      <header id="topbar-slot"></header>
+      <main id="page-content">
+        <!-- Hero Operational Banner (Đồng bộ chuẩn .page-hero toàn hệ thống) -->
+        <section class="page-hero dash-banner card" aria-label="Tóm tắt điều hành kỳ lương">
+          <div class="page-hero-main dash-banner-main">
+            <div class="page-hero-tag dash-period-tag">Kỳ hạch toán Tháng 11/2026 • Đã đồng bộ dữ liệu công</div>
+            <h2 class="page-hero-title dash-banner-heading">Trung tâm Điều hành Nhân sự &amp; Quỹ lương</h2>
+            <p class="page-hero-desc dash-banner-desc">
+              Theo dõi biến động nhân sự theo thời gian thực, kiểm soát quỹ lương thực lĩnh sau khấu trừ BHXH (10,5%) &amp; Thuế TNCN.
+            </p>
+          </div>
+          <div class="page-hero-actions dash-banner-actions">
+            <a href="./employees.html" class="btn btn-outline">Quản lý hồ sơ</a>
+            <a href="./vision-hub.html?tab=ai-kpi" class="btn btn-outline">Trung tâm AI &amp; BHXH</a>
+            <a href="./payroll.html" class="btn btn-primary">Mở bảng tính lương</a>
+          </div>
+        </section>
+
+        <!-- 4 Dynamic KPI Summary Cards -->
+        <section class="dash-kpi-grid" aria-label="Chỉ số KPI nhân sự cốt lõi">
+          <article class="card dash-kpi-card">
+            <div class="dash-kpi-top">
+              <span class="dash-kpi-label">Tổng số nhân sự</span>
+              <span class="dash-kpi-icon dash-icon-indigo" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                  <circle cx="9" cy="7" r="4"></circle>
+                  <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                  <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                </svg>
+              </span>
+            </div>
+            <div class="dash-kpi-value tabular-nums" id="dash-kpi-total">--</div>
+            <div class="dash-kpi-meta" id="dash-kpi-status-breakdown">Đang tải cơ cấu trạng thái...</div>
+          </article>
+
+          <article class="card dash-kpi-card">
+            <div class="dash-kpi-top">
+              <span class="dash-kpi-label">Biến động trong tháng</span>
+              <span class="dash-kpi-icon dash-icon-emerald" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline>
+                  <polyline points="17 6 23 6 23 12"></polyline>
+                </svg>
+              </span>
+            </div>
+            <div class="dash-kpi-value tabular-nums" id="dash-kpi-movement">--</div>
+            <div class="dash-kpi-meta" id="dash-kpi-attendance-rate">Tỷ lệ ngày công thực tế toàn công ty</div>
+          </article>
+
+          <article class="card dash-kpi-card">
+            <div class="dash-kpi-top">
+              <span class="dash-kpi-label">Quỹ lương Thực lĩnh (Net)</span>
+              <span class="dash-kpi-icon dash-icon-amber" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="2" y="5" width="20" height="14" rx="2"></rect>
+                  <line x1="2" y1="10" x2="22" y2="10"></line>
+                </svg>
+              </span>
+            </div>
+            <div class="dash-kpi-value dash-kpi-money tabular-nums" id="dash-kpi-net">--</div>
+            <div class="dash-kpi-meta tabular-nums" id="dash-kpi-gross-sub">Gross &amp; khấu trừ thuế/BHXH</div>
+          </article>
+
+          <article class="card dash-kpi-card">
+            <div class="dash-kpi-top">
+              <span class="dash-kpi-label">Điểm KPI trung bình</span>
+              <span class="badge badge-indigo">AI Evaluated</span>
+            </div>
+            <div class="dash-kpi-value tabular-nums" id="dash-kpi-score">--</div>
+            <div class="dash-kpi-meta" id="dash-kpi-score-sub">Đánh giá trên thang 100 điểm hiệu suất</div>
+          </article>
+        </section>
+
+        <!-- Visual Analytics Grid -->
+        <section class="dash-charts-grid" aria-label="Biểu đồ phân tích nhân sự và quỹ lương">
+          <article class="card dash-panel">
+            <header class="dash-panel-header">
+              <div>
+                <h3 class="dash-panel-title">Biến động Nhân sự &amp; Quỹ lương Thực lĩnh (6 tháng)</h3>
+                <p class="dash-panel-subtitle">Tự động cập nhật kỳ T11/26 khi phát sinh nhân sự mới hoặc điều chỉnh ngày nghỉ</p>
+              </div>
+              <span class="badge badge-neutral">Đơn vị lương: Triệu VNĐ</span>
+            </header>
+            <div class="dash-chart-stage" id="dash-trend-stage">
+              <canvas id="dash-trend-canvas" aria-label="Biểu đồ biến động nhân sự và quỹ lương 6 tháng"></canvas>
+              <div id="dash-trend-fallback" class="dash-fallback-bars" hidden></div>
+            </div>
+          </article>
+
+          <article class="card dash-panel">
+            <header class="dash-panel-header">
+              <div>
+                <h3 class="dash-panel-title">Cơ cấu Phòng ban</h3>
+                <p class="dash-panel-subtitle">Tỷ trọng nhân sự theo 4 khối chuyên môn</p>
+              </div>
+            </header>
+            <div class="dash-doughnut-wrap">
+              <div class="dash-doughnut-canvas-box" id="dash-dept-stage">
+                <canvas id="dash-dept-canvas" aria-label="Biểu đồ cơ cấu nhân sự theo phòng ban"></canvas>
+                <div id="dash-dept-fallback" class="dash-dept-ring-fallback" hidden></div>
+              </div>
+              <div class="dash-dept-legend" id="dash-dept-legend"></div>
+            </div>
+          </article>
+        </section>
+
+        <!-- Bottom Insights & Long-Term AI Vision -->
+        <section class="dash-bottom-grid" aria-label="Bảng theo dõi nhanh và Tầm nhìn dài hạn">
+          <article class="card dash-panel">
+            <header class="dash-panel-header">
+              <div>
+                <h3 class="dash-panel-title">Nhân sự KPI Xuất sắc &amp; Cảnh báo Ngày nghỉ</h3>
+                <p class="dash-panel-subtitle">Chọn một nhân sự bất kỳ để mở trực tiếp bảng tính lương chi tiết</p>
+              </div>
+              <div class="dash-tab-switch" role="tablist">
+                <button type="button" class="dash-tab-btn is-active" data-tab="top-kpi">Top KPI dẫn đầu</button>
+                <button type="button" class="dash-tab-btn" data-tab="leave-watch">Cần lưu ý ngày công</button>
+              </div>
+            </header>
+            <div class="dash-people-list" id="dash-people-list"></div>
+          </article>
+
+          <article class="card dash-panel">
+            <header class="dash-panel-header">
+              <div>
+                <h3 class="dash-panel-title">Tầm nhìn Dài hạn — Đã tích hợp Trực tiếp</h3>
+                <p class="dash-panel-subtitle">Nhấn vào từng mô-đun để trải nghiệm trực tiếp AI KPI, Tuyển dụng AI &amp; Cổng BHXH điện tử</p>
+              </div>
+              <span class="badge badge-success">Đã kích hoạt Live</span>
+            </header>
+            <div class="dash-roadmap-list">
+              <a href="./vision-hub.html?tab=ai-kpi" class="dash-roadmap-card" data-roadmap-card="ai-kpi">
+                <div class="dash-roadmap-icon dash-icon-indigo">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M12 3l1.9 4.6L18.5 9.5l-4.6 1.9L12 16l-1.9-4.6L5.5 9.5l4.6-1.9L12 3z"></path>
+                  </svg>
+                </div>
+                <div class="dash-roadmap-content">
+                  <div class="dash-roadmap-head">
+                    <strong>AI Đánh giá KPI Đa chiều</strong>
+                    <span class="badge badge-indigo">Mở mô-đun AI</span>
+                  </div>
+                  <p>Chấm điểm tự động theo ngày công, tiến độ OKR &amp; nhật ký công việc; cập nhật thẳng điểm KPI và thưởng vào Bảng lương.</p>
+                </div>
+              </a>
+
+              <a href="./vision-hub.html?tab=ai-recruit" class="dash-roadmap-card" data-roadmap-card="ai-recruit">
+                <div class="dash-roadmap-icon dash-icon-emerald">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <path d="M21 21l-4.35-4.35"></path>
+                    <path d="M11 8v6M8 11h6"></path>
+                  </svg>
+                </div>
+                <div class="dash-roadmap-content">
+                  <div class="dash-roadmap-head">
+                    <strong>Tự động hóa Quy trình Tuyển dụng</strong>
+                    <span class="badge badge-success">1-Click Onboarding</span>
+                  </div>
+                  <p>Bóc tách CV ứng viên bằng AI, chấm điểm khớp JD và tiếp nhận ứng viên trúng tuyển thẳng vào danh sách nhân sự.</p>
+                </div>
+              </a>
+
+              <a href="./vision-hub.html?tab=bhxh-sync" class="dash-roadmap-card" data-roadmap-card="bhxh-sync">
+                <div class="dash-roadmap-icon dash-icon-amber">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                    <path d="M9 12l2 2 4-4"></path>
+                  </svg>
+                </div>
+                <div class="dash-roadmap-content">
+                  <div class="dash-roadmap-head">
+                    <strong>Kết nối Hệ thống Bảo hiểm Xã hội (BHXH)</strong>
+                    <span class="badge badge-warning">Xuất XML D02-LT</span>
+                  </div>
+                  <p>Đối soát mức đóng 10,5% NLĐ &amp; 21,5% Doanh nghiệp, mô phỏng đồng bộ cổng BHXH và tải về tờ khai điện tử XML.</p>
+                </div>
+              </a>
+            </div>
+          </article>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="./js/store.js"></script>
+  <script src="./js/layout.js"></script>
+  <script src="./js/dashboard.js"></script>
+</body>
+</html>

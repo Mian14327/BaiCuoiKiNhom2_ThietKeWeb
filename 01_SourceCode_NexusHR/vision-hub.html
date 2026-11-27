@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NexusHR — Tầm nhìn Dài hạn: AI KPI, Tuyển dụng &amp; BHXH</title>
+  <link rel="stylesheet" href="./css/design-system.css" />
+  <link rel="stylesheet" href="./css/vision.css" />
+</head>
+<body>
+  <div id="app-shell">
+    <aside id="sidebar-slot"></aside>
+    <div class="app-main">
+      <header id="topbar-slot"></header>
+      <main id="page-content">
+        <!-- Unified Page Hero Header + Chuyển Tab Tinh gọn -->
+        <section class="page-hero card" aria-label="Chức năng tầm nhìn dài hạn">
+          <div class="page-hero-main">
+            <div class="page-hero-tag">Định hướng mở rộng • Đồng bộ trực tiếp Bảng lương</div>
+            <h2 class="page-hero-title">Trung tâm Gợi ý AI &amp; Kết nối Bảo hiểm Xã hội</h2>
+            <p class="page-hero-desc">
+              Trải nghiệm tinh gọn 3 hướng mở rộng của hệ thống: đề xuất KPI theo chuyên cần, tiếp nhận nhanh ứng viên và xuất biểu mẫu BHXH.
+            </p>
+          </div>
+          <div class="page-hero-actions">
+            <div class="vis-seg-tabs" role="tablist" aria-label="Chọn mô-đun mở rộng">
+              <button type="button" class="vis-seg-btn is-active" data-vis-tab="ai-kpi" role="tab" aria-selected="true">
+                AI Đánh giá KPI
+              </button>
+              <button type="button" class="vis-seg-btn" data-vis-tab="ai-recruit" role="tab" aria-selected="false">
+                Tuyển dụng tự động
+              </button>
+              <button type="button" class="vis-seg-btn" data-vis-tab="bhxh-sync" role="tab" aria-selected="false">
+                Kết nối BHXH
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================================================================
+             TAB 1: AI ĐÁNH GIÁ KPI (Tinh gọn 1 bảng rõ ràng)
+             ================================================================ -->
+        <section class="vis-panel" id="vis-panel-ai-kpi" aria-label="AI Đánh giá KPI">
+          <article class="card vis-card">
+            <header class="vis-card-head">
+              <div>
+                <h2 class="vis-card-title">Đánh giá KPI bằng AI theo Chuyên cần &amp; Hiệu suất</h2>
+                <p class="vis-card-sub">AI tự động gợi ý điểm KPI và mức thưởng dựa trên tỷ lệ ngày công thực tế trong tháng</p>
+              </div>
+              <button type="button" class="btn btn-primary btn-sm" id="vis-kpi-batch-btn">
+                Áp dụng đề xuất AI cho tất cả
+              </button>
+            </header>
+
+            <div class="vis-table-wrap">
+              <table class="vis-table">
+                <thead>
+                  <tr>
+                    <th>Nhân viên</th>
+                    <th>Phòng ban</th>
+                    <th class="vis-center">Ngày công</th>
+                    <th class="vis-center">KPI hiện tại</th>
+                    <th class="vis-center">AI đề xuất</th>
+                    <th class="vis-right">Thưởng gợi ý</th>
+                    <th class="vis-center">Thao tác</th>
+                  </tr>
+                </thead>
+                <tbody id="vis-kpi-tbody"></tbody>
+              </table>
+            </div>
+          </article>
+        </section>
+
+        <!-- ================================================================
+             TAB 2: TUYỂN DỤNG TỰ ĐỘNG (Danh sách gọn + 1 nút Tiếp nhận)
+             ================================================================ -->
+        <section class="vis-panel" id="vis-panel-ai-recruit" hidden aria-label="Tuyển dụng tự động">
+          <article class="card vis-card">
+            <header class="vis-card-head">
+              <div>
+                <h2 class="vis-card-title">Danh sách Ứng viên Đã Sàng lọc bằng AI</h2>
+                <p class="vis-card-sub">Bấm <strong>Tiếp nhận</strong> để chuyển thẳng ứng viên trúng tuyển vào danh sách Nhân sự &amp; Bảng lương</p>
+              </div>
+              <button type="button" class="btn btn-primary btn-sm" id="vis-open-cv-modal-btn">
+                + Quét CV ứng viên mới
+              </button>
+            </header>
+
+            <div class="vis-table-wrap">
+              <table class="vis-table">
+                <thead>
+                  <tr>
+                    <th>Ứng viên</th>
+                    <th>Vị trí &amp; Phòng ban</th>
+                    <th>Kỹ năng trích xuất</th>
+                    <th class="vis-center">Độ khớp JD</th>
+                    <th class="vis-right">Lương đề xuất</th>
+                    <th class="vis-center">Thao tác</th>
+                  </tr>
+                </thead>
+                <tbody id="vis-cand-tbody"></tbody>
+              </table>
+            </div>
+          </article>
+        </section>
+
+        <!-- ================================================================
+             TAB 3: KẾT NỐI HỆ THỐNG BHXH (3 chỉ số gọn + Xuất XML)
+             ================================================================ -->
+        <section class="vis-panel" id="vis-panel-bhxh-sync" hidden aria-label="Kết nối Bảo hiểm xã hội">
+          <div class="vis-summary-grid">
+            <article class="card vis-stat-box">
+              <span>Lao động tham gia BHXH</span>
+              <strong class="tabular-nums" id="vis-bhxh-participants">--</strong>
+              <small id="vis-bhxh-new-note">Báo tăng mới: --</small>
+            </article>
+            <article class="card vis-stat-box">
+              <span>Người lao động đóng (10,5%)</span>
+              <strong class="tabular-nums" style="color:#B91C1C;" id="vis-bhxh-emp-sum">--</strong>
+              <small>Khớp 100% cột khấu trừ bảng lương</small>
+            </article>
+            <article class="card vis-stat-box">
+              <span>Doanh nghiệp đóng (21,5%)</span>
+              <strong class="tabular-nums" style="color:#047857;" id="vis-bhxh-comp-sum">--</strong>
+              <small class="tabular-nums" id="vis-bhxh-grand-note">Tổng nộp cơ quan BHXH (32%): --</small>
+            </article>
+          </div>
+
+          <article class="card vis-card">
+            <header class="vis-card-head">
+              <div>
+                <h2 class="vis-card-title">Bảng Đối soát BHXH Điện tử (Mã đơn vị: YN027988)</h2>
+                <p class="vis-card-sub">Tự động nhận diện nhân sự mới trong tháng để lập tờ khai báo tăng D02-LT</p>
+              </div>
+              <div class="vis-head-actions">
+                <button type="button" class="btn btn-outline btn-sm" id="vis-bhxh-sync-btn">Kiểm tra kết nối</button>
+                <button type="button" class="btn btn-primary btn-sm" id="vis-bhxh-download-btn">Xuất tờ khai XML</button>
+              </div>
+            </header>
+
+            <div class="vis-sync-banner" id="vis-bhxh-sync-log" hidden></div>
+
+            <div class="vis-table-wrap">
+              <table class="vis-table">
+                <thead>
+                  <tr>
+                    <th>Nhân viên</th>
+                    <th>Mã số BHXH</th>
+                    <th>Trạng thái hồ sơ</th>
+                    <th class="vis-right">Mức lương đóng</th>
+                    <th class="vis-right">NLĐ đóng (10,5%)</th>
+                    <th class="vis-right">DN đóng (21,5%)</th>
+                  </tr>
+                </thead>
+                <tbody id="vis-bhxh-tbody"></tbody>
+              </table>
+            </div>
+          </article>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Modal gọn nhẹ: Quét CV ứng viên bằng AI -->
+  <div class="modal-backdrop" id="vis-cv-modal" role="dialog" aria-modal="true" aria-labelledby="vis-cv-modal-title">
+    <div class="modal-box" style="max-width:520px;">
+      <div class="modal-header">
+        <h3 class="modal-title" id="vis-cv-modal-title">Quét CV Ứng viên bằng AI</h3>
+        <button type="button" class="btn btn-ghost btn-sm" id="vis-cv-close" aria-label="Đóng">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="form-group">
+          <label class="form-label" for="vis-jd-select">Vị trí tuyển dụng</label>
+          <select id="vis-jd-select" class="form-select">
+            <option value="eng">Kỹ thuật — Full-stack Software Engineer</option>
+            <option value="des">Thiết kế &amp; Sản phẩm — Product UI/UX Designer</option>
+            <option value="biz">Kinh doanh — B2B Sales Executive</option>
+            <option value="hr">Nhân sự &amp; Vận hành — C&amp;B Payroll Specialist</option>
+          </select>
+        </div>
+        <div class="form-group" style="margin-bottom:0;">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+            <label class="form-label" for="vis-cv-textarea" style="margin:0;">Tóm tắt CV ứng viên</label>
+            <button type="button" class="btn btn-ghost btn-sm" id="vis-fill-sample-cv" style="padding:2px 8px;font-size:0.76rem;">Điền CV mẫu</button>
+          </div>
+          <textarea id="vis-cv-textarea" class="form-control" rows="5" placeholder="Dán thông tin Họ tên, Email, SĐT, số năm kinh nghiệm và kỹ năng..."></textarea>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline" id="vis-cv-cancel">Hủy</button>
+        <button type="button" class="btn btn-primary" id="vis-parse-cv-btn">Phân tích &amp; Thêm ứng viên</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="./js/store.js"></script>
+  <script src="./js/layout.js"></script>
+  <script src="./js/vision.js"></script>
+</body>
+</html>

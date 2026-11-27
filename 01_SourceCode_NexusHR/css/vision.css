@@ -1,0 +1,244 @@
+/* ==========================================================================
+   VISION HUB STYLES — Strict Namespace: .vis-*
+   Unified sizing (min-height 124px KPI, 20px gaps, 1023/767px breakpoints)
+   ========================================================================== */
+
+.vis-seg-tabs {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--surface-solid);
+  padding: 4px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  flex-wrap: wrap;
+}
+
+.vis-seg-btn {
+  border: none;
+  background: transparent;
+  padding: 7px 14px;
+  border-radius: 7px;
+  font-size: 0.825rem;
+  font-weight: 600;
+  color: var(--muted);
+  cursor: pointer;
+  transition: all 0.16s ease;
+}
+
+.vis-seg-btn:hover {
+  color: var(--text);
+}
+
+.vis-seg-btn.is-active {
+  background: linear-gradient(135deg, #4F46E5 0%, #4338CA 100%);
+  color: #FFFFFF;
+  box-shadow: 0 3px 10px rgba(79, 70, 229, 0.24);
+}
+
+.vis-panel {
+  animation: visFadeIn 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes visFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.vis-panel[hidden] {
+  display: none !important;
+}
+
+.vis-card {
+  overflow: hidden;
+}
+
+.vis-card-head {
+  padding: 18px 22px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.vis-card-title {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.vis-card-sub {
+  font-size: 0.8rem;
+  color: var(--muted);
+  margin-top: 2px;
+}
+
+.vis-head-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+/* 3 Stat Cards — Exact same height & scale as Dashboard & Payroll */
+.vis-summary-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--section-gap);
+  margin-bottom: var(--section-gap);
+}
+
+.vis-stat-box {
+  padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: var(--kpi-min-height);
+}
+
+.vis-stat-box:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-hover);
+  border-color: var(--primary-border);
+}
+
+.vis-stat-box span {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.vis-stat-box strong {
+  font-size: 1.45rem;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  color: var(--text);
+  line-height: 1.2;
+}
+
+.vis-stat-box small {
+  font-size: 0.76rem;
+  color: var(--muted);
+}
+
+.vis-sync-banner {
+  margin: 14px 22px 0;
+  padding: 10px 14px;
+  border-radius: var(--radius-sm);
+  background: #ECFDF5;
+  border: 1px solid #A7F3D0;
+  color: #065F46;
+  font-size: 0.82rem;
+}
+
+.vis-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.vis-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.825rem;
+}
+
+.vis-table th {
+  background: var(--surface-subtle);
+  color: var(--muted);
+  font-size: 0.73rem;
+  font-weight: 700;
+  padding: 10px 12px;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+  white-space: nowrap;
+}
+
+.vis-table td {
+  padding: 11px 12px;
+  border-bottom: 1px solid var(--border);
+  color: var(--text-secondary);
+  vertical-align: middle;
+}
+
+.vis-table tbody tr {
+  transition: background-color 0.15s ease;
+}
+
+.vis-table tbody tr:hover {
+  background: rgba(238, 242, 255, 0.45);
+}
+
+.vis-table th:first-child,
+.vis-table td:first-child {
+  padding-left: 18px;
+}
+
+.vis-table th:last-child,
+.vis-table td:last-child {
+  padding-right: 18px;
+}
+
+.vis-right {
+  text-align: right !important;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.vis-center {
+  text-align: center !important;
+  white-space: nowrap;
+}
+
+.vis-emp-inline {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.vis-avatar-sm {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.74rem;
+  font-weight: 800;
+  flex-shrink: 0;
+}
+
+.vis-skills-inline {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.vis-tag {
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 2px 7px;
+  border-radius: 5px;
+  background: var(--surface-subtle);
+  color: var(--text-secondary);
+}
+
+/* Unified Breakpoints: Tablet <= 1023px, Mobile <= 767px */
+@media (max-width: 1023px) {
+  .vis-table {
+    min-width: 720px;
+  }
+}
+
+@media (max-width: 767px) {
+  .vis-summary-grid {
+    grid-template-columns: 1fr;
+  }
+}

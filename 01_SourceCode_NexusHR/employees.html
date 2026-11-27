@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NexusHR — Danh sách Hồ sơ Nhân sự</title>
+  <link rel="stylesheet" href="./css/design-system.css" />
+  <link rel="stylesheet" href="./css/employees.css" />
+</head>
+<body>
+  <div id="app-shell">
+    <aside id="sidebar-slot"></aside>
+    <div class="app-main">
+      <header id="topbar-slot"></header>
+      <main id="page-content">
+        <!-- Unified Page Hero Header -->
+        <section class="page-hero card" aria-label="Giới thiệu danh bạ nhân sự">
+          <div class="page-hero-main">
+            <div class="page-hero-tag">4 Phòng ban chuyên môn • CSS Flexbox Auto-count</div>
+            <h2 class="page-hero-title">Danh bạ Hồ sơ Nhân sự &amp; Phòng ban</h2>
+            <p class="page-hero-desc">
+              Phân loại nhân sự trực quan theo từng khối phòng ban, tìm kiếm tiếng Việt không dấu tức thì và tiếp nhận nhân viên mới đồng bộ sang bảng lương.
+            </p>
+          </div>
+          <div class="page-hero-actions">
+            <a href="./vision-hub.html?tab=ai-recruit" class="btn btn-outline">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 3l1.9 4.6L18.5 9.5l-4.6 1.9L12 16l-1.9-4.6L5.5 9.5l4.6-1.9L12 3z"></path>
+              </svg>
+              <span>Tuyển dụng AI</span>
+            </a>
+            <button type="button" class="btn btn-primary" id="emp-open-add-modal">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+                <line x1="12" y1="5" x2="12" y2="19"></line>
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+              </svg>
+              <span>Thêm nhân viên mới</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- Department Category Strip (BẮT BUỘC CSS FLEXBOX) -->
+        <section class="emp-dept-section" aria-label="Danh mục phòng ban">
+          <div class="emp-dept-flexbox" id="emp-dept-flexbox" role="tablist" aria-label="Bộ lọc phòng ban"></div>
+        </section>
+
+        <!-- Search & Multi-Filter Toolbar -->
+        <section class="card emp-toolbar" aria-label="Công cụ tìm kiếm và lọc nhân viên">
+          <div class="emp-search-wrap">
+            <svg class="emp-search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input
+              type="search"
+              id="emp-search-input"
+              class="form-control emp-search-input"
+              placeholder="Tìm nhanh theo họ tên, mã nhân viên (VD: NV001) hoặc email..."
+              autocomplete="off"
+            />
+          </div>
+
+          <div class="emp-filter-group">
+            <select id="emp-position-filter" class="form-select emp-select" aria-label="Lọc theo vị trí chức vụ">
+              <option value="ALL">Tất cả vị trí chức vụ</option>
+            </select>
+
+            <select id="emp-status-filter" class="form-select emp-select" aria-label="Lọc theo trạng thái làm việc">
+              <option value="ALL">Mọi trạng thái</option>
+              <option value="active">Đang làm việc</option>
+              <option value="probation">Thử việc</option>
+              <option value="leave">Đang nghỉ phép</option>
+            </select>
+          </div>
+        </section>
+
+        <!-- Result Summary -->
+        <div class="emp-result-bar">
+          <span id="emp-result-count">Hiển thị 12 hồ sơ nhân viên</span>
+          <button type="button" class="btn btn-ghost btn-sm" id="emp-clear-filters-inline" hidden>Đặt lại bộ lọc</button>
+        </div>
+
+        <!-- Employee Cards Responsive Grid (3 -> 2 -> 1 columns) -->
+        <section class="emp-cards-grid" id="emp-cards-grid" aria-label="Danh sách thẻ hồ sơ nhân viên"></section>
+
+        <!-- Empty State -->
+        <section class="card emp-empty-state" id="emp-empty-state" hidden>
+          <div class="emp-empty-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <circle cx="11" cy="11" r="8"></circle>
+              <path d="M21 21l-4.35-4.35"></path>
+              <line x1="8" y1="11" x2="14" y2="11"></line>
+            </svg>
+          </div>
+          <h3>Không tìm thấy hồ sơ phù hợp</h3>
+          <p>Không có nhân viên nào khớp với từ khóa hoặc tổ hợp bộ lọc phòng ban/chức vụ hiện tại.</p>
+          <button type="button" class="btn btn-outline" id="emp-empty-reset">Xóa toàn bộ bộ lọc</button>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Modal 1: Thêm Nhân viên Mới -->
+  <div class="modal-backdrop" id="emp-add-modal" role="dialog" aria-modal="true" aria-labelledby="emp-add-title">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 class="modal-title" id="emp-add-title">Tiếp nhận Hồ sơ Nhân sự Mới</h3>
+        <button type="button" class="btn btn-ghost btn-sm" id="emp-add-close" aria-label="Đóng">✕</button>
+      </div>
+      <form id="emp-add-form" novalidate>
+        <div class="modal-body">
+          <div class="emp-form-row">
+            <div class="form-group">
+              <label class="form-label" for="emp-input-name">Họ và tên nhân viên *</label>
+              <input type="text" id="emp-input-name" class="form-control" placeholder="VD: Phan Thanh Tùng" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="emp-input-dept">Phòng ban *</label>
+              <select id="emp-input-dept" class="form-select" required>
+                <option value="Kỹ thuật">Kỹ thuật</option>
+                <option value="Thiết kế & Sản phẩm">Thiết kế &amp; Sản phẩm</option>
+                <option value="Kinh doanh">Kinh doanh</option>
+                <option value="Nhân sự & Vận hành">Nhân sự &amp; Vận hành</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="emp-form-row">
+            <div class="form-group">
+              <label class="form-label" for="emp-input-position">Vị trí / Chức danh *</label>
+              <input type="text" id="emp-input-position" class="form-control" placeholder="VD: Backend Developer" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="emp-input-status">Trạng thái làm việc</label>
+              <select id="emp-input-status" class="form-select">
+                <option value="probation">Thử việc</option>
+                <option value="active" selected>Đang làm việc</option>
+                <option value="leave">Nghỉ phép</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="emp-form-row">
+            <div class="form-group">
+              <label class="form-label" for="emp-input-email">Email công ty</label>
+              <input type="email" id="emp-input-email" class="form-control" placeholder="Tự sinh nếu để trống" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="emp-input-phone">Số điện thoại</label>
+              <input type="tel" id="emp-input-phone" class="form-control" placeholder="0909 123 456" />
+            </div>
+          </div>
+
+          <div class="emp-form-row">
+            <div class="form-group">
+              <label class="form-label" for="emp-input-salary">Lương cơ bản (VNĐ) *</label>
+              <input type="number" id="emp-input-salary" class="form-control tabular-nums" min="5000000" step="500000" value="20000000" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="emp-input-allowance">Phụ cấp cố định (VNĐ) *</label>
+              <input type="number" id="emp-input-allowance" class="form-control tabular-nums" min="0" step="100000" value="2000000" required />
+            </div>
+          </div>
+
+          <p class="emp-form-error" id="emp-form-error" hidden></p>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" id="emp-add-cancel">Hủy bỏ</button>
+          <button type="submit" class="btn btn-primary">Lưu hồ sơ nhân sự</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal 2: Xem Chi tiết Hồ sơ Nhân viên -->
+  <div class="modal-backdrop" id="emp-detail-modal" role="dialog" aria-modal="true" aria-labelledby="emp-detail-title">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 class="modal-title" id="emp-detail-title">Chi tiết Hồ sơ Nhân viên</h3>
+        <button type="button" class="btn btn-ghost btn-sm" id="emp-detail-close" aria-label="Đóng">✕</button>
+      </div>
+      <div class="modal-body" id="emp-detail-body"></div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline" id="emp-detail-ok">Đóng</button>
+        <a href="./payroll.html" class="btn btn-primary" id="emp-detail-payroll-link">Mở bảng tính lương</a>
+      </div>
+    </div>
+  </div>
+
+  <script src="./js/store.js"></script>
+  <script src="./js/layout.js"></script>
+  <script src="./js/employees.js"></script>
+</body>
+</html>

@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NexusHR — Chi tiết Bảng lương &amp; Lịch sử Kỳ lương</title>
+  <link rel="stylesheet" href="./css/design-system.css" />
+  <link rel="stylesheet" href="./css/payroll.css" />
+</head>
+<body>
+  <div id="app-shell">
+    <aside id="sidebar-slot"></aside>
+    <div class="app-main">
+      <header id="topbar-slot"></header>
+      <main id="page-content">
+        <!-- Unified Page Hero Header + Chọn Kỳ lương theo tháng -->
+        <section class="page-hero card" aria-label="Chọn kỳ bảng lương theo tháng">
+          <div class="page-hero-main">
+            <div class="page-hero-tag" id="pay-period-badge">Kỳ hiện hành • Cho phép chỉnh sửa công</div>
+            <h2 class="page-hero-title">Hạch toán Bảng lương &amp; Lịch sử Kỳ lương</h2>
+            <p class="page-hero-desc">
+              Chuyển đổi giữa kỳ lương hiện tại và các tháng trước đã chốt sổ; tự động tính lại lương thực lĩnh ngay khi thay đổi ngày nghỉ.
+            </p>
+          </div>
+          <div class="page-hero-actions">
+            <div class="pay-period-pills" id="pay-period-pills" role="tablist" aria-label="Chọn kỳ bảng lương"></div>
+          </div>
+        </section>
+
+        <!-- 3 Thẻ Tổng hợp Quỹ lương theo Kỳ đang chọn -->
+        <section class="pay-kpi-strip" aria-label="Tổng hợp quỹ lương theo tháng">
+          <article class="card pay-kpi-card">
+            <span class="pay-kpi-label">Tổng thu nhập Gross</span>
+            <strong class="pay-kpi-val tabular-nums" id="pay-sum-gross">--</strong>
+            <span class="pay-kpi-note" id="pay-sum-headcount">Tổng hợp nhân sự trong kỳ</span>
+          </article>
+
+          <article class="card pay-kpi-card">
+            <span class="pay-kpi-label">Tổng khấu trừ (BHXH 10,5% + Thuế TNCN)</span>
+            <strong class="pay-kpi-val pay-val-deduct tabular-nums" id="pay-sum-deduct">--</strong>
+            <span class="pay-kpi-note tabular-nums" id="pay-sum-deduct-detail">BHXH: -- • Thuế: --</span>
+          </article>
+
+          <article class="card pay-kpi-card pay-kpi-highlight">
+            <span class="pay-kpi-label">Tổng Thực lĩnh (Net Salary) chi trả</span>
+            <strong class="pay-kpi-val pay-val-net tabular-nums" id="pay-sum-net">--</strong>
+            <span class="pay-kpi-note" id="pay-sum-net-note">Tự động cập nhật tức thì khi đổi ngày nghỉ</span>
+          </article>
+        </section>
+
+        <!-- Bảng Lương Chi Tiết Toàn Chiều Ngang (Không cần kéo ngang trên Desktop) -->
+        <section class="card pay-table-card" aria-label="Bảng lương chi tiết toàn công ty">
+          <header class="pay-card-header">
+            <div>
+              <h2 class="pay-card-title" id="pay-table-heading">Bảng Lương Chi Tiết — Tháng 11/2026</h2>
+              <p class="pay-card-subtitle" id="pay-table-sub">
+                Bấm nút <strong>− / +</strong> để cập nhật ngày nghỉ trực tiếp hoặc nhấp vào một dòng để xem phân rã công thức bên dưới
+              </p>
+            </div>
+            <div class="pay-header-controls">
+              <select id="pay-dept-filter" class="form-select pay-dept-select" aria-label="Lọc bảng lương theo phòng ban">
+                <option value="ALL">Tất cả phòng ban</option>
+                <option value="Kỹ thuật">Kỹ thuật</option>
+                <option value="Thiết kế & Sản phẩm">Thiết kế &amp; Sản phẩm</option>
+                <option value="Kinh doanh">Kinh doanh</option>
+                <option value="Nhân sự & Vận hành">Nhân sự &amp; Vận hành</option>
+              </select>
+            </div>
+          </header>
+
+          <div class="pay-table-wrap">
+            <table class="pay-table">
+              <thead>
+                <tr>
+                  <th>Nhân viên</th>
+                  <th class="pay-num-col">Lương cơ bản</th>
+                  <th class="pay-center-col">Công</th>
+                  <th class="pay-center-col">Ngày nghỉ</th>
+                  <th class="pay-num-col">Phụ cấp</th>
+                  <th class="pay-num-col">BHXH (10,5%)</th>
+                  <th class="pay-num-col">Thuế TNCN</th>
+                  <th class="pay-num-col">Thực lĩnh (Net)</th>
+                  <th class="pay-center-col">Phiếu</th>
+                </tr>
+              </thead>
+              <tbody id="pay-table-body"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- Khung Ngang 2 Cột: Cập nhật Ngày công & Phân rã Công thức Thu nhập -->
+        <section class="card pay-detail-dock" id="pay-detail-dock" aria-label="Cập nhật ngày công và phân rã công thức lương">
+          <form id="pay-attendance-form" class="pay-dock-grid">
+            <div class="pay-dock-form">
+              <div class="pay-dock-head">
+                <h3 class="pay-card-title">Cập nhật Ngày công &amp; Phụ cấp</h3>
+                <span class="badge badge-indigo" id="pay-dock-mode-badge">Chế độ Real-time</span>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="pay-emp-select">Nhân viên đang chọn</label>
+                <select id="pay-emp-select" class="form-select"></select>
+              </div>
+
+              <div class="pay-inputs-3col">
+                <div class="form-group">
+                  <label class="form-label" for="pay-input-standard">Công chuẩn</label>
+                  <input type="number" id="pay-input-standard" class="form-control tabular-nums" min="1" max="31" value="22" />
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="pay-input-leave">Ngày nghỉ</label>
+                  <input type="number" id="pay-input-leave" class="form-control tabular-nums" min="0" max="31" value="0" />
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="pay-input-allowance">Phụ cấp (VNĐ)</label>
+                  <input type="number" id="pay-input-allowance" class="form-control tabular-nums" min="0" step="100000" value="0" />
+                </div>
+              </div>
+
+              <div class="pay-inspector-actions">
+                <button type="submit" class="btn btn-primary" id="pay-save-btn">Lưu cập nhật bảng công</button>
+                <button type="button" class="btn btn-outline" id="pay-open-payslip-btn">Xem / In Phiếu lương</button>
+              </div>
+            </div>
+
+            <div class="pay-breakdown-box" aria-live="polite">
+              <div class="pay-breakdown-title" id="pay-breakdown-heading">Phân rã công thức thu nhập chi tiết</div>
+
+              <div class="pay-formula-grid">
+                <div class="pay-formula-row">
+                  <span>Ngày công thực tế</span>
+                  <strong class="tabular-nums" id="pay-prev-workdays">21 / 22 ngày</strong>
+                </div>
+                <div class="pay-formula-row">
+                  <span>(+) Lương theo ngày công</span>
+                  <strong class="tabular-nums" id="pay-prev-prorated">--</strong>
+                </div>
+                <div class="pay-formula-row">
+                  <span>(+) Phụ cấp tháng</span>
+                  <strong class="tabular-nums" id="pay-prev-allowance">--</strong>
+                </div>
+                <div class="pay-formula-row pay-formula-subtotal">
+                  <span>(=) Tổng thu nhập Gross</span>
+                  <strong class="tabular-nums" id="pay-prev-gross">--</strong>
+                </div>
+                <div class="pay-formula-row pay-formula-minus">
+                  <span>(−) Bảo hiểm bắt buộc (10,5%)</span>
+                  <strong class="tabular-nums" id="pay-prev-insurance">--</strong>
+                </div>
+                <div class="pay-formula-row">
+                  <span>TN tính thuế (sau GT 11tr)</span>
+                  <strong class="tabular-nums" id="pay-prev-taxable">--</strong>
+                </div>
+                <div class="pay-formula-row pay-formula-minus">
+                  <span>(−) Thuế TNCN tạm tính (10%)</span>
+                  <strong class="tabular-nums" id="pay-prev-tax">--</strong>
+                </div>
+              </div>
+
+              <div class="pay-formula-net">
+                <div>
+                  <span>Thực lĩnh chuyển khoản (Net Salary)</span>
+                  <small id="pay-prev-period-label">Kỳ lương Tháng 11/2026</small>
+                </div>
+                <strong class="tabular-nums" id="pay-prev-net">--</strong>
+              </div>
+            </div>
+          </form>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Enterprise Payslip Modal (Chuẩn in A4 @media print) -->
+  <div class="modal-backdrop" id="pay-payslip-modal" role="dialog" aria-modal="true" aria-labelledby="pay-payslip-title">
+    <div class="modal-box pay-payslip-dialog">
+      <div class="modal-header">
+        <h3 class="modal-title" id="pay-payslip-title">Phiếu Lương Điện Tử (Payslip)</h3>
+        <button type="button" class="btn btn-ghost btn-sm" id="pay-payslip-close" aria-label="Đóng">✕</button>
+      </div>
+      <div class="modal-body" id="pay-payslip-content"></div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline" id="pay-payslip-cancel">Đóng</button>
+        <button type="button" class="btn btn-primary" id="pay-payslip-print">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="6 9 6 2 18 2 18 9"></polyline>
+            <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+            <rect x="6" y="14" width="12" height="8"></rect>
+          </svg>
+          <span>In / Xuất PDF Phiếu lương</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script src="./js/store.js"></script>
+  <script src="./js/layout.js"></script>
+  <script src="./js/payroll.js"></script>
+</body>
+</html>
